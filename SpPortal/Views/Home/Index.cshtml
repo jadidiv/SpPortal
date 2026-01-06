@@ -1,0 +1,55 @@
+﻿@using SpPortal.Models;
+@using System.Configuration;
+@model List<News>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Summary</th>
+        <th>Body</th>
+        <th>Image</th>
+        <th>Category</th>
+        <th>Featured</th>
+        <th>Publish</th>
+        <th>Created</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id </td>
+            <td>@item.Title</td>
+            <td>@item.Summary</td>
+            <td>
+                @{
+                    var body = item.Body;
+
+                    if (!string.IsNullOrEmpty(body))
+                    {
+                        body = body.Replace(
+                            "src=\"/",
+                            "src=\"" + ConfigurationManager.AppSettings["MySite"]
+                        );
+                    }
+                }
+
+                @Html.Raw(body)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.Image?.Url))
+                {
+                    <img src="@item.Image.Url" alt="@item.Image.Description" width="400" />
+                }
+                else
+                {
+                    <span>تصویر ندارد</span>
+                }
+            </td>
+            <td>@item.Category</td>
+            <td>@item.Featured</td>
+            <td>@item.Publish</td>
+            <td>@item.Created</td>
+        </tr>
+    }
+</table>
